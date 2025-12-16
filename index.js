@@ -2,12 +2,12 @@ const express = require("express");
 const cors = require("cors");
 const app = express();
 const port = 3000;
-const charactersRouter = require("./routes/characters");
+const usersRouter = require("./routes/users");
 
 const corsOptions = {
   origin: "*",
   credentials: true,
-  optionSuccessStatus: 200
+  optionSuccessStatus: 200,
 };
 
 // Use this after the variable declaration
@@ -16,22 +16,12 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(
   express.urlencoded({
-    extended: true
+    extended: true,
   })
 );
 
-// Shows a "hello world" on the default link
-app.get("/", function (req, res) {
-  res.send("Hello World");
-});
-
-// Shows an "ok" message on the default database link
-app.get("/db", (req, res) => {
-  res.json({ message: "ok" });
-});
-
 // Used to visualize the "characters" table
-app.use("/characters", charactersRouter);
+app.use("/users", usersRouter);
 
 /* Error handler middleware */
 app.use((err, req, res, next) => {

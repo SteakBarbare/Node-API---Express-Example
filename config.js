@@ -1,11 +1,17 @@
 const config = {
   db: {
-    /* don't expose password or any sensitive info, done only for demo */
     host: "localhost",
     user: "root",
-    password: "",
-    database: "dbTest"
+    password: "root",
+    database: "dbTest",
   },
-  listPerPage: 10
+
+  initDb: {
+    host: "localhost",
+    user: "root",
+    password: "root",
+  },
+  listPerPage: 10,
 };
+
 module.exports = config;
